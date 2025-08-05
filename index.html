@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happyyyy Birthdayyyyy Sayanggggg!</title>
+    <style>
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #fecfef, #ff9a9e);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Gift Box Styles */
+        .gift-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .gift-box {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            border-radius: 20px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            box-shadow: 0 20px 40px rgba(255, 107, 107, 0.3);
+        }
+
+        .gift-box:hover {
+            transform: scale(1.1) rotateY(10deg);
+            box-shadow: 0 30px 60px rgba(255, 107, 107, 0.4);
+        }
+
+        .ribbon-v {
+            width: 30px;
+            height: 200px;
+            background: linear-gradient(to right, #ffd700, #ffed4e);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 15px;
+        }
+
+        .ribbon-h {
+            width: 200px;
+            height: 30px;
+            background: linear-gradient(to bottom, #ffd700, #ffed4e);
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            border-radius: 15px;
+        }
+
+        .bow {
+            width: 60px;
+            height: 40px;
+            background: #ffd700;
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50px 50px 20px 20px;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .bow::before,
+        .bow::after {
+            content: '';
+            width: 25px;
+            height: 25px;
+            background: #ffd700;
+            position: absolute;
+            top: 5px;
+            border-radius: 50%;
+        }
+
+        .bow::before { left: 5px; }
+        .bow::after { right: 5px; }
+
+        .click-text {
+            margin-top: 30px;
+            font-size: 18px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* Surprise Content */
+        .surprise-content {
+            display: none;
+            text-align: center;
+            width: 100%;
+            max-width: 800px;
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .birthday-title {
+            font-size: 3em;
+            color: #fff;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 3px 3px 6px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.5); }
+            to { text-shadow: 3px 3px 6px rgba(0,0,0,0.3), 0 0 30px rgba(255,255,255,0.8); }
+        }
+
+        /* Photo Gallery - FIXED */
+        .photo-gallery {
+            position: relative;
+            width: 450px;
+            height: 350px;
+            margin: 0 auto 40px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            background: #333;
+        }
+
+        .photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .photo.active {
+            opacity: 1;
+        }
+
+        .photo-nav {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255,255,255,0.8);
+        }
+
+        .nav-dot.active {
+            background: #ffd700;
+            transform: scale(1.2);
+            border-color: #ffd700;
+        }
+
+        /* Letter Button */
+        .letter-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+            transition: all 0.3s ease;
+            margin: 20px;
+        }
+
+        .letter-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Code Input Modal */
+        .code-modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(15px);
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+
+        .code-modal-content {
+            background: linear-gradient(135deg, #fff, #f8f9fa);
+            margin: 0 auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 95%;
+            max-width: 400px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            animation: modalSlide 0.5s ease-out;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+            min-height: auto;
+        }
+
+        .code-header {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            padding: 20px;
+            position: relative;
+        }
+
+        .code-header h3 {
+            font-size: 1.2em;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .code-header p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .code-body {
+            padding: 25px 20px;
+        }
+
+        .code-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .code-input:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .code-submit {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .code-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(255, 107, 107, 0.4);
+        }
+
+        .code-cancel {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .code-cancel:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .code-hint {
+            font-size: 13px;
+            color: #666;
+            margin-top: 15px;
+            font-style: italic;
+            line-height: 1.4;
+            text-align: left;
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #ff6b6b;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #fff, #f8f9fa);
+            margin: 0 auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 95%;
+            max-width: 500px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            animation: modalSlide 0.5s ease-out;
+            overflow: hidden;
+            position: relative;
+            min-height: auto;
+            max-height: calc(100vh - 40px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5em;
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        .close {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .close:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 25px 20px;
+            line-height: 1.6;
+            font-size: 15px;
+            color: #333;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .modal-body p {
+            margin-bottom: 15px;
+        }
+
+        .modal-body br {
+            display: block;
+            margin: 8px 0;
+        }
+
+        .whatsapp-btn {
+            background: #25d366;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Hearts Animation */
+        .heart {
+            position: fixed;
+            color: #ff6b6b;
+            font-size: 20px;
+            animation: heartsFloat 4s linear infinite;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        @keyframes heartsFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .birthday-title {
+                font-size: 2em;
+            }
+            
+            .photo-gallery {
+                width: 320px;
+                height: 280px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 0 auto;
+                border-radius: 15px;
+            }
+            
+            .modal-header h2 {
+                font-size: 1.3em;
+            }
+            
+            .modal-body {
+                padding: 20px 15px;
+                font-size: 14px;
+            }
+            
+            .code-modal-content {
+                width: 95%;
+                border-radius: 15px;
+            }
+            
+            .code-header h3 {
+                font-size: 1.1em;
+            }
+            
+            .code-body {
+                padding: 20px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .photo-gallery {
+                width: 280px;
+                height: 240px;
+            }
+            
+            .birthday-title {
+                font-size: 1.5em;
+                margin-bottom: 20px;
+            }
+            
+            .modal-header {
+                padding: 15px;
+            }
+            
+            .modal-header h2 {
+                font-size: 1.2em;
+            }
+            
+            .modal-body {
+                padding: 15px 12px;
+                font-size: 13px;
+                line-height: 1.5;
+            }
+            
+            .close {
+                width: 30px;
+                height: 30px;
+                font-size: 20px;
+                right: 10px;
+                top: 10px;
+            }
+            
+            .whatsapp-btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+            
+            .code-input {
+                font-size: 16px;
+                padding: 12px;
+            }
+            
+            .code-submit, .code-cancel {
+                padding: 10px 20px;
+                font-size: 14px;
+                margin: 5px;
+            }
+            
+            .code-hint {
+                font-size: 12px;
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .modal-body {
+                padding: 12px 10px;
+            }
+            
+            .photo-gallery {
+                width: 260px;
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Gift Box -->
+        <div class="gift-container" id="giftContainer">
+            <div class="gift-box" onclick="showCodeModal()">
+                <div class="ribbon-v"></div>
+                <div class="ribbon-h"></div>
+                <div class="bow"></div>
+            </div>
+            <div class="click-text">Klikkkk disiniiii sayangggg! 🎁</div>
+        </div>
+
+        <!-- Surprise Content -->
+        <div class="surprise-content" id="surpriseContent">
+            <h1 class="birthday-title">🎉 Happyyyy Birthdayyyyy Sayanggggg! 🎂</h1>
+            
+            <!-- Photo Gallery -->
+            <div class="photo-gallery">
+                <img src="3.jpg" alt="Foto 1" class="photo active">
+                <img src="6.jpg" alt="Foto 2" class="photo">
+                <img src="5.jpg" alt="Foto 3" class="photo">
+                <img src="7.jpg" alt="Foto 4" class="photo">
+                
+                <div class="photo-nav">
+                    <div class="nav-dot active" onclick="showPhoto(0)"></div>
+                    <div class="nav-dot" onclick="showPhoto(1)"></div>
+                    <div class="nav-dot" onclick="showPhoto(2)"></div>
+                    <div class="nav-dot" onclick="showPhoto(3)"></div>
+                </div>
+            </div>
+            
+            <button class="letter-btn" onclick="openLetter()">
+                💌 Baca Surat Cinta 💌
+            </button>
+        </div>
+    </div>
+
+    <!-- Code Input Modal -->
+    <div id="codeModal" class="code-modal">
+        <div class="code-modal-content">
+            <div class="code-header">
+                <h3>🔐 masukannn kodeenyaa duluuu yahhh sayanggggg</h3>
+                <p>Untuk membuka hadiah istimewa ini</p>
+            </div>
+            <div class="code-body">
+                <input type="text" id="codeInput" class="code-input" placeholder="Masukkan kode..." maxlength="8">
+                <div class="error-message" id="errorMessage">❌ Kodeee salahhhh tuhhh! Cobaaaa lagiiii ayoooo sayanggggg~</div>
+                <div>
+                    <button class="code-submit" onclick="checkCode()">Buka Hadiah</button>
+                    <button class="code-cancel" onclick="closeCodeModal()">Batal</button>
+                </div>
+                <div class="code-hint">💡 ingat: tanggalll lahirnyaaaa sayanggggg, bulannnn dannn tahunnn sayanggggg . Tanggall dann bulann dimulaiii dariii angkaaa 0 dannn tahunn harusss lengkappp sayanggggg❤️</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Letter Modal -->
+    <div id="letterModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>💕 Suratttt Cintaaaa Untukkkkk Sayangggg nihhhh  💕</h2>
+                <span class="close" onclick="closeLetter()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Sayangggggkuuuu,</p>
+                <br>
+                <p>Happyyyy birthdayyyy pacarkuuuu wanitaaakuuu istriiiikuuu Bagindaaa ratuuuukuu kesayangankuuu terciiinntaaaaa iniiii 🥹❤️😘🫂🫶🏽🫰🏽✨💖💝🩷💘🤍🩶🖤💙 </p>
+                <br>
+                <p>Amsal 3:16
+                Umur panjang ada di tangan kanannya, di tangan kirinya kekayaan dan kehormatan. </p>
+                <br>
+                <p>Semogaaa dii umurrr yanggg baruuu iniii istriiiikuuu semakinnn semangattt trusss dalammm menggapaiii yanggg istriiiikuuu mauuu yangg sdhhh dikasiii tauuu anoo, istriiiikuuu harusss terusss melangkahhh jangannn menyerahhh istriiiikuuu agarrr istriiiikuuu selaluuu dpattt mengertiii semuaaa yanggg istriiiikuuu Mauuu </p>
+                <br>
+                <p>
+                    Istriiiikuuu jangannnn berpikirrrr lainnn", anoo adaaa disiniii dannn akannn selaluuu adaaa di sampinggg istriiiikuuu untukkkk melengkapiii yanggg kuranggg dannn mensuporttt istriiiikuuu apapunnn keadaannyaaa anoo akannn selaluuu adaaa buattt istriiiikuuu dannn anoo percayaaa istriiiikuuu tauuu dariii kemarinnn anoo selaluuu sepertiii ituuu hanyaaa untkkk istriiiikuuu dannn selaluuu mauuu yanggg terbaikkk buattt istriiiikuuu kesayangankuuu terciiinntaaaa iniii ❤️😘🫂🫶🏽🫰🏽✨💖💝🩷💘🤍🩶🖤💙 
+                </p>
+                <br>
+                <p>
+                    anoo harapppp di umurrr yanggg baruuuu iniii istriiiikuuu menjadiii pribadiii yanggg baikkk, pribadiii yanggg takuttt akannn Tuhan dannn selaluuu menjadiii anoo pnyaaa pasangannn hiduppp terbaikkk 
+                </p>
+                <br>
+                <p>
+                    anoo mintaaa maaafff karnaaaa selaluuu maksaaa istriiiikuuu, selaluuu marahhh istriiiikuuu, anoo buattt semuaaaa inii hanyaaa untkkkk baiknyaaaa kitaaa istriiiikuuu kesayangankuuu terciiinntaaaa iniii ❤️😘🫂🫶🏽🫰🏽✨💖💝🩷💘🤍🩶🖤💙✨ 
+                </p>
+                <br>
+                <p>
+                    sekaliii lagiii happpyyy birthdayyy pacarkuuuu wanitaaakuuu istriiiikuuu Bagindaaa ratuuuukuu kesayangankuuu terciiinntaaaaa iniiii yanggg keee 21 tahunnnn, selaluuu jadiii pacarkuuuu wanitaaakuuu istriiiikuuu Bagindaaa ratuuuukuu kesayangankuuu terciiinntaaaaa iniiii yangggg anooo cintaaaaaaaa bgtttt 🥹❤️😘🫂🫶🏽🫰🏽✨💖💝🩷💘🤍🩶🖤💙✨😍🫶🏽❤️🫂🫶🏽🫰🏽✨💖💝🩷💘🤍🩶🖤💙✨😍🫶🏽❤️🫂
+                </p>
+                <p>Dengannnn penuhhhh cintaaaaa dariiiii <br><strong>Pacarmuuuu yangggg tersayangggg ❤️</strong></p>
+                
+                <div style="text-align: center;">
+                    <button class="whatsapp-btn" onclick="replyMessage()">
+                        <span>📱</span> Balas Pesan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPhoto = 0;
+        const photos = document.querySelectorAll('.photo');
+        const navDots = document.querySelectorAll('.nav-dot');
+        let photoInterval;
+        const correctCode = "06082004";
+
+        function showCodeModal() {
+            document.getElementById('codeModal').style.display = 'block';
+            document.getElementById('codeInput').focus();
+        }
+
+        function closeCodeModal() {
+            document.getElementById('codeModal').style.display = 'none';
+            document.getElementById('codeInput').value = '';
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        function checkCode() {
+            const inputCode = document.getElementById('codeInput').value;
+            const errorMessage = document.getElementById('errorMessage');
+            const codeInput = document.getElementById('codeInput');
+            
+            if (inputCode === correctCode) {
+                closeCodeModal();
+                openGift();
+            } else {
+                errorMessage.style.display = 'block';
+                codeInput.classList.add('shake');
+                codeInput.value = '';
+                
+                setTimeout(() => {
+                    codeInput.classList.remove('shake');
+                }, 500);
+            }
+        }
+
+        function openGift() {
+            document.getElementById('giftContainer').style.display = 'none';
+            document.getElementById('surpriseContent').style.display = 'block';
+            
+            // Play birthday song
+            const audio = document.getElementById('birthdaySong');
+            audio.play().catch(e => console.log('Audio play failed:', e));
+            
+            // Start photo slideshow
+            startPhotoSlideshow();
+            
+            // Create hearts animation
+            createHearts();
+        }
+
+        function startPhotoSlideshow() {
+            photoInterval = setInterval(() => {
+                currentPhoto = (currentPhoto + 1) % photos.length;
+                showPhoto(currentPhoto);
+            }, 3000);
+        }
+
+        function showPhoto(index) {
+            // Remove active class from all photos and dots
+            photos.forEach(photo => photo.classList.remove('active'));
+            navDots.forEach(dot => dot.classList.remove('active'));
+            
+            // Add active class to current photo and dot
+            photos[index].classList.add('active');
+            navDots[index].classList.add('active');
+            
+            currentPhoto = index;
+        }
+
+        function openLetter() {
+            document.getElementById('letterModal').style.display = 'block';
+        }
+
+        function closeLetter() {
+            document.getElementById('letterModal').style.display = 'none';
+        }
+
+        function replyMessage() {
+            // Ganti nomor WhatsApp di bawah ini dengan nomor yang diinginkan
+            const phoneNumber = '6282199481169'; // Format: 628XXXXXXXXX (tanpa +)
+            const message = 'isiiiii sendiriiii istriiiikuuuu';
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappURL, '_blank');
+        }
+
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '💕';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 4000);
+            }, 2000);
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const letterModal = document.getElementById('letterModal');
+            const codeModal = document.getElementById('codeModal');
+            
+            if (event.target == letterModal) {
+                letterModal.style.display = 'none';
+            }
+            if (event.target == codeModal) {
+                closeCodeModal();
+            }
+        }
+
+        // Handle Enter key for code input
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('codeInput').addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    checkCode();
+                }
+            });
+        });
+
+        // Preload images
+        const imageUrls = [
+            'https://images.unsplash.com/photo-1464207687429-7505649dae38?w=400&h=300&fit=crop',
+            'https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=400&h=300&fit=crop',
+            'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=400&h=300&fit=crop',
+            'https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=400&h=300&fit=crop'
+        ];
+
+        imageUrls.forEach(url => {
+            const img = new Image();
+            img.src = url;
+        });
+    </script>
+</body>
+</html>
